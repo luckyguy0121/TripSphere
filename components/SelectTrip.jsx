@@ -1,3 +1,4 @@
+"use client";
 import * as React from "react";
 
 import {
@@ -9,16 +10,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { useState } from "react";
-import { setTrip } from "@/reduxStore/features/flightFormSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { setFlightForm } from "@/reduxStore/features/flightFormSlice";
 
-export function SelectTrip({ tripType = "Economy", getValue = () => {} }) {
-  const [trip, setTrip] = useState(tripType);
+export function SelectTrip() {
+  const dispatch = useDispatch();
+
+  const trip = useSelector((state) => state.flightForm.value.trip);
   return (
     <SelectShadcn
       onValueChange={(value) => {
-        setTrip(value);
-        getValue(value);
+        dispatch(setFlightForm({ trip: value }));
       }}
     >
       <input value={trip} name="trip" type="hidden" />
