@@ -1,20 +1,5 @@
 import { LoginForm } from "@/components/pages/login/LoginForm";
-import { Logo } from "@/components/Logo";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/local-ui/carousel";
-import Image from "next/image";
-
-import { auth } from "@/lib/auth";
-import { redirect } from "next/navigation";
 export default async function LoginPage({ searchParams }) {
-  const session = await auth();
-  if (session?.user) {
-    redirect("/");
-  }
-
   return (
     <div className="grow text-left">
       <div className="mb-[24px]">
